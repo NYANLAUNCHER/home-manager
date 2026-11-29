@@ -13,12 +13,6 @@ return {
     end
   },
   -- Integrations
-  {'quarto-dev/quarto-nvim',
-    dependencies = {
-      'jmbuhr/otter.nvim',
-      'nvim-treesitter/nvim-treesitter',
-    },
-  },
   {'selimacerbas/mdkite.nvim',
     -- a kitehost.nvim checkout under another dir name needs its spec to
     -- say name = "kitehost.nvim", or lazy.nvim clones upstream beside it

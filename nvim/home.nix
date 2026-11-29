@@ -25,7 +25,7 @@
     taplo
     # Personal-Knowledge-Management
     markdown-oxide
-    quarto
+    typst tinymist
     # Shell Scripting
     bash-language-server
     checkbashisms
