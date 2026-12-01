@@ -1,0 +1,13 @@
+// See: https://zellij.dev/documentation/keybinding-presets.html?highlight=leader#leader-keys
+keybinds {
+  normal {
+    bind "q" { Quit; }
+    bind "d" { Detach; }
+    bind "p" { SwitchToMode "pane"; }
+    bind "m" { SwitchToMode "move"; }
+    bind "r" { SwitchToMode "resize"; }
+    bind "t" { SwitchToMode "tab"; }
+    bind "s" { SwitchToMode "scroll"; }// aka search mode
+    bind "o" { SwitchToMode "session"; }
+  }
+}

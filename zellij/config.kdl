@@ -5,34 +5,12 @@
 // current config locations and features that are enabled.
 theme "nord"
 layout_dir "./layouts"
-keybinds {
+// Zellij leader key = "Alt z"
+keybinds preset="unlock-first" unlock="Ctrl g" {
   normal clear-defaults=true {
-    bind "Alt q" { Quit; }
-    bind "Alt d" { Detach; }
-    bind "Alt p" { SwitchToMode "pane"; }
-    bind "Alt m" { SwitchToMode "move"; }
-    bind "Alt r" { SwitchToMode "resize"; }
-    bind "Alt t" { SwitchToMode "tab"; }
-    bind "Alt s" { SwitchToMode "scroll"; }// aka search mode
-    bind "Alt o" { SwitchToMode "session"; }
     // scroll buffer navigation
     bind "Ctrl Shift Up" { ScrollUp; }
     bind "Ctrl Shift Down" { ScrollDown; }
-    // pane navigation
-    bind "Alt h" { MoveFocus "Left"; }
-    bind "Alt j" { MoveFocus "Down"; }
-    bind "Alt k" { MoveFocus "Up"; }
-    bind "Alt l" { MoveFocus "Right"; }
-    bind "Alt f" { ToggleFocusFullscreen; }
-    bind "Alt +" { Resize "Increase"; }
-    bind "Alt -" { Resize "Decrease"; }
-    // spawn panes
-    bind "Alt n"     { NewPane; }
-    bind "Alt x"     { CloseFocus; }
-    bind "Alt Left"  { NewPane "Left"; }
-    bind "Alt Down"  { NewPane "Down"; }
-    bind "Alt Up"    { NewPane "Up"; }
-    bind "Alt Right" { NewPane "Right"; }
     // absolute tab movements
     bind "Alt 1" { GoToTab 1; }
     bind "Alt 2" { GoToTab 2; }
@@ -45,9 +23,12 @@ keybinds {
     bind "Alt 9" { GoToTab 9; }
     bind "Alt 0" { GoToTab 10; }
   }
+  // Return to normal mode from all other modes
+  shared_except "normal" "locked" {
+    bind "Enter" "Esc" { SwitchToMode "normal"; }
+  }
   // Pane Mode
   pane clear-defaults=true {
-    bind "Enter" "Esc" { SwitchToMode "normal"; }
     bind "m" { SwitchToMode "move"; }
     bind "r" { SwitchToMode "resize"; }
     bind "Left"  { NewPane "Left"; }
@@ -65,7 +46,6 @@ keybinds {
   }
   // Move Mode
   move clear-defaults=true {
-    bind "Enter" "Esc" { SwitchToMode "normal"; }
     bind "h" "Left"  { MovePane "Left"; }
     bind "j" "Down"  { MovePane "Down"; }
     bind "k" "Up"    { MovePane "Up"; }
@@ -78,7 +58,6 @@ keybinds {
   }
   // Resize Mode
   resize clear-defaults=true {
-    bind "Enter" "Esc" { SwitchToMode "normal"; }
     bind "h" "Left"  { Resize "Left"; }
     bind "j" "Down"  { Resize "Down"; }
     bind "k" "Up"    { Resize "Up"; }
@@ -94,7 +73,6 @@ keybinds {
   }
   // Tab Mode
   tab clear-defaults=true {
-    bind "Enter" "Esc" { SwitchToMode "normal"; }
     bind "n" { NewTab; }
     bind "x" { CloseTab; }
     bind "s" { ToggleActiveSyncTab; }
@@ -118,7 +96,6 @@ keybinds {
   }
   // Scroll/Search Mode
   scroll clear-defaults=true {
-    bind "Enter" "Esc" { SwitchToMode "normal"; }
     bind "e" { EditScrollback; SwitchToMode "normal"; }
     bind "Alt c" { ScrollToBottom; SwitchToMode "normal"; }
     bind "j" "Down" { ScrollDown; }
@@ -134,7 +111,6 @@ keybinds {
     bind "/" "s" { SwitchToMode "entersearch"; SearchInput 0; }
   }
   search clear-defaults=true {
-    bind "Enter" "Esc" { SwitchToMode "normal"; }
     bind "/" "s" { SwitchToMode "entersearch"; SearchInput 0; }
     bind "p" { Search "Up"; }
     bind "n" { Search "Down"; }
@@ -147,7 +123,6 @@ keybinds {
     bind "Alt k" { MoveFocus "Up"; }
   }
   entersearch clear-defaults=true {
-    bind "Enter" { SwitchToMode "search"; }
     bind "Esc" { SearchInput 27; SwitchToMode "scroll"; }
     bind "Alt h" { MoveFocusOrTab "Left"; }
     bind "Alt j" { MoveFocus "Down"; }
@@ -156,7 +131,6 @@ keybinds {
   }
   // Session Mode
   session clear-defaults=true {
-    bind "Enter" "Esc" { SwitchToMode "normal"; }
     bind "d" { Detach; }
     bind "w" {
       LaunchOrFocusPlugin "zellij:session-manager" {
