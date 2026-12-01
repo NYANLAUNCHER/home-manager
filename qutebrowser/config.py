@@ -39,7 +39,7 @@ c.aliases = {
     "sd": "session-delete",
     "sl": "session-load",
     "so": "config-source",
-    "toggle-darkmode": "config-cycle colors.webpage.darkmode.enabled",
+    "theme": "config-cycle colors.webpage.darkmode.enabled",# toggle theme
 }
 
 # Auto save settings
@@ -70,12 +70,10 @@ c.url.start_pages = "https://search.brave.com/"
 # Type: Dict
 c.url.searchengines = {
     'DEFAULT': 'https://search.brave.com/search?q={}',
+    #:open /s <site> <query>
     '/s': 'https://search.brave.com/search?q=site%3A{}',
-    '/gh': 'https://github.com/?q={}',# search personal repos
-    '/sgh': 'https://search.brave.com/search?q=site%3Agithub.com {}',
-    '/aw': 'https://wiki.archlinux.org/?search={}',
-    '/mdn': 'https://developer.mozilla.org/en-US/search?q={}',
-    '/ocw': 'https://ocw.mit.edu/search/?q={}',
+    '/gh': 'https://github.com/NYANLAUNCHER?tab=repositories&q={}',# search personal repos
+    '/np': 'https://search.nixos.org/packages?channel=26.05&query={}',
     '/yt': 'https://www.youtube.com/results?search_query={}',
     '/od': 'https://odysee.com/$/search?q={}',
     '/symbl': 'https://symbl.cc/en/search/?q={}',
