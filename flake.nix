@@ -29,6 +29,7 @@
                 ./home.nix
                 ./luakit/home.nix
                 ./nvim/home.nix
+                ./hx/home.nix
                 ./zsh/home.nix
               ];
             };
