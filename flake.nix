@@ -28,6 +28,7 @@
               modules = [
                 ./home.nix
                 ./luakit/home.nix
+                ./mpv/home.nix
                 ./helix/home.nix
                 ./zsh/home.nix
               ];

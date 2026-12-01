@@ -13,7 +13,6 @@
     ".config/zellij/".source =   ./zellij;
     ".config/ghostty/".source =  ./ghostty;
     ".config/yazi/".source =     ./yazi;
-    ".config/mpv/".source =      ./mpv;
     ".config/aerc/".source =     ./aerc;
     ".config/newsboat/".source = ./newsboat;
     ".config/zathura/".source =  ./zathura;
@@ -63,7 +62,6 @@
     # Graphical
     luakit
     qutebrowser
-    mpv yt-dlp
     nsxiv
     f3d
     vivify # live md viewer, see: https://github.com/jannis-baum/Vivify

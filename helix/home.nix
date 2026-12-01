@@ -9,7 +9,7 @@
   };
 
   home.packages = (with pkgs; [
-    helix
+    steelix
     # Utils
     xxd tree-sitter
     # Lua

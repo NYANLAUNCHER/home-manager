@@ -19,11 +19,9 @@ from qutebrowser.api import interceptor
 
 # Editor settings
 c.editor.command = [
-    "nvim",
-    "-f",
+    "hx",
+    "+{line}",
     "{file}",
-    "-c",
-    "normal {line}G{column0}1"
 ]
 c.editor.encoding = "utf-8"
 
@@ -267,12 +265,20 @@ config.bind("gs", "open qute://settings")
 config.bind(",h", "cmd-set-text -s :help")
 config.bind("<Ctrl-q>", "close")
 
-#make this goto the last scroll percentage
+config.bind("<Alt-1>", "tab-focus 1")
+config.bind("<Alt-2>", "tab-focus 2")
+config.bind("<Alt-3>", "tab-focus 3")
+config.bind("<Alt-4>", "tab-focus 4")
+config.bind("<Alt-5>", "tab-focus 5")
+config.bind("<Alt-6>", "tab-focus 6")
+config.bind("<Alt-7>", "tab-focus 7")
+config.bind("<Alt-8>", "tab-focus 8")
+config.bind("<Alt-9>", "tab-focus 9")
+config.bind("<Alt-0>", "tab-focus 10")
+
 config.bind("<Ctrl-o>", "tab-focus last")
-#c.tabs.select_on_remove = "last-used"
 c.tabs.select_on_remove = "next"
 c.tabs.last_close = "close"
-#config.bind("d", "tab-close;; tab-focus last or prev")
 config.bind("<Ctrl-n>", "fake-key <Tab>")
 config.bind("<Ctrl-p>", "fake-key <Shift-Tab>")
 
@@ -285,7 +291,6 @@ config.bind("xf", "config-cycle tabs.show always never;; config-cycle statusbar.
 config.bind("-", "zoom-out")
 config.bind("=", "zoom-in")
 config.bind("+", "zoom")
-#config.bind("gM", "")# move a tab to <index> starting from the end
 config.bind("<Ctrl-j>", "tab-move -")
 config.bind("<Ctrl-k>", "tab-move +")
 
@@ -311,4 +316,3 @@ config.bind("<Ctrl-n>", "fake-key <Down>",               mode="insert")
 ## Command mode bindings
 config.bind("<Ctrl-p>", "fake-key <Up>", mode="command")
 config.bind("<Ctrl-n>", "fake-key <Down>", mode="command")
-

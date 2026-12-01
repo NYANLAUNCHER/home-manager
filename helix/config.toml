@@ -1,1 +1,21 @@
 theme = "nord"
+
+[editor]
+line-number = "relative"
+
+[editor.file-picker]
+hidden = false
+
+[editor.cursor-shape]
+insert = "bar"
+select = "block"
+
+[editor.indent-guides]
+render = true
+character = "┇"
+skip-levels = 0
+
+[keys.normal]
+"C-e" = ["scroll_down"]
+"C-y" = ["scroll_up"]
+"H" = "hover" # invoke lsp hover docs
