@@ -16,7 +16,7 @@
   };
 
   home.packages = (with pkgs; [
-    mpv yt-dlp
+    yt-dlp
     playerctl
   ]);
 }
