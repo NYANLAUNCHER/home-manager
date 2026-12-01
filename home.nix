@@ -35,10 +35,7 @@
   };
 
   # Packages:
-  home.packages = [
-    inputs.vis.packages.${pkgs.system}.default # see: ./vis/flake.nix
-  ] ++
-  (with pkgs; [
+  home.packages = (with pkgs; [
     # Development
     ghostty
     zellij
