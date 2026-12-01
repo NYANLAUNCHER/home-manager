@@ -18,4 +18,5 @@ skip-levels = 0
 [keys.normal]
 "C-e" = ["scroll_down"]
 "C-y" = ["scroll_up"]
+"C-[" = "normal_mode"
 "H" = "hover" # invoke lsp hover docs
