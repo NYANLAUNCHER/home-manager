@@ -1,12 +1,12 @@
 { config, pkgs, lib, ... }:
 {
-  #home.file = {
-  #  ".config/hx/" = {
-  #    source = ./.;
-  #    recursive = true;
-  #    force = true;
-  #  };
-  #};
+  home.file = {
+    ".config/helix/" = {
+      source = ./.;
+      recursive = true;
+      force = true;
+    };
+  };
 
   home.packages = (with pkgs; [
     helix
