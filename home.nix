@@ -19,7 +19,11 @@
     ".config/zathura/".source =  ./zathura;
     ".config/moxide/".source =   ./moxide; # markdown-oxide, see: https://oxide.md/Configuration
     ".config/vivify".source =    ./vivify;
-    ".config/qutebrowser/".source = ./qutebrowser;
+    ".config/qutebrowser/" = {
+      source = ./qutebrowser;
+      recursive = true;
+      force = true;
+    };
     ".config/nix/" = {
       source = ./nix;
       recursive = true;

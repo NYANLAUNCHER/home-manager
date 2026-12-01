@@ -9,7 +9,7 @@
   };
 
   home.packages = (with pkgs; [
-    helix
+    helix felix-fm
     # Utils
     xxd tree-sitter
     # Lua
