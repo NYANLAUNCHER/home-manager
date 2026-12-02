@@ -3,6 +3,11 @@
 theme "nord"
 // See: ./keybinds/unlock-first.kdl
 keybinds preset="unlock-first" unlock="Ctrl g" primary="Ctrl" secondary="Alt" {
+  locked {
+    // scroll buffer movement
+    bind "Ctrl Shift Up" { ScrollUp; }
+    bind "Ctrl Shift Down" { ScrollDown; }
+  }
   shared {
     // absolute tab movements
     bind "Alt 1" { GoToTab 1; }

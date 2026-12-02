@@ -216,10 +216,10 @@ keybinds {
         bind "{secondary} f" { ToggleFloatingPanes; }
         // bind "{secondary} i" { MoveTab "Left"; }
         // bind "{secondary} o" { MoveTab "Right"; }
-        bind "{secondary} h" "{secondary} Left" { MoveFocusOrTab "Left"; }
-        bind "{secondary} l" "{secondary} Right" { MoveFocusOrTab "Right"; }
-        bind "{secondary} j" "{secondary} Down" { MoveFocus "Down"; }
-        bind "{secondary} k" "{secondary} Up" { MoveFocus "Up"; }
+        bind "{secondary} h" { MoveFocusOrTab "Left"; }
+        bind "{secondary} l" { MoveFocusOrTab "Right"; }
+        bind "{secondary} j" { MoveFocus "Down"; }
+        bind "{secondary} k" { MoveFocus "Up"; }
         bind "{secondary} =" "{secondary} +" { Resize "Increase"; }
         bind "{secondary} -" { Resize "Decrease"; }
         bind "{secondary} [" { PreviousSwapLayout; }
