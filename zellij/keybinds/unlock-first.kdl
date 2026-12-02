@@ -96,8 +96,8 @@ keybinds {
         bind "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
         bind "j" "Down" { ScrollDown; }
         bind "k" "Up" { ScrollUp; }
-        bind "Ctrl f" "PageDown" "Right" "l" { PageScrollDown; }
-        bind "Ctrl b" "PageUp" "Left" "h" { PageScrollUp; }
+        bind "l" "Right" "Ctrl f" { PageScrollDown; }
+        bind "h" "Left" "Ctrl b" { PageScrollUp; }
         bind "d" { HalfPageScrollDown; }
         bind "u" { HalfPageScrollUp; }
         bind "{secondary} left" { MoveFocusOrTab "left"; SwitchToMode "locked"; }
