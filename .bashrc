@@ -11,7 +11,7 @@ update_prompt() {
 }
 export PROMPT_COMMAND="update_prompt"
 # Aliases:
-alias o="$OPENER"
+alias o="\$OPENER"
 fn_edit() {
 if [ -z "$@" ]; then # insert default arguments
   if [ "$EDITOR" = "nvim" ] && [ -f "Session.vim" ]; then
@@ -25,7 +25,7 @@ fi
 }
 alias e="fn_edit"
 alias a="touch"
-alias sudoe="sudo $EDITOR"
+alias sudoe="sudo \$EDITOR"
 fn_edit_flake() { # search upwards for flake.nix
   [[ -f "flake.nix" ]] && $EDITOR "$@" -- "flake.nix" && return 0
   local dir="$PWD"
@@ -41,17 +41,20 @@ fn_edit_flake() { # search upwards for flake.nix
   return 1
 }
 alias ef="fn_edit_flake"
-alias todo="$EDITOR $todo"
+alias todo="\$EDITOR \$todo" # $todo defined in ~/.profile
 fn_ll() {
-  ls -hlA --color=always --group-directories-first "$@"
-  echo
+  ls_args="-hlA --color=always"
+  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\n' | sort)
+  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort)
+  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type f ! -name '.*' -printf '%f\n' | sort)
+  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type f -name '.*' -printf '%f\n' | sort)
 }
-bind -x '"\C-j": "fn_ll"'
 alias ll="fn_ll"
+bind -x '"\C-j": "fn_ll"'
 
 # <A-z>  ->  cd -
 bind '"\ez": "\C-e\C-ucd -\C-m"'
-alias cdtmp="cd $(mktemp -d)"
+alias cdtmp="cd \$(mktemp -d)"
 
 ## Rust
 alias cargo-docs="cargo doc --no-deps --open"
