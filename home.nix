@@ -10,7 +10,6 @@
   home.file = {
     # Directories:
     ".config/git/".source =      ./git;
-    ".config/zellij/".source =   ./zellij;
     ".config/ghostty/".source =  ./ghostty;
     ".config/yazi/".source =     ./yazi;
     ".config/aerc/".source =     ./aerc;
@@ -18,6 +17,11 @@
     ".config/zathura/".source =  ./zathura;
     ".config/moxide/".source =   ./moxide; # markdown-oxide, see: https://oxide.md/Configuration
     ".config/vivify".source =    ./vivify;
+    ".config/zellij/" = {
+      source = ./zellij;
+      recursive = true;
+      force = true;
+    };
     ".config/qutebrowser/" = {
       source = ./qutebrowser;
       recursive = true;
