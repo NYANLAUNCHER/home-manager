@@ -11,8 +11,7 @@ preset {
     }
 }
 keybinds {
-    normal {
-    }
+    normal { }
     locked {
         bind "{unlock}" { SwitchToMode "Normal"; }
     }
@@ -118,8 +117,8 @@ keybinds {
         bind "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
         bind "j" "Down" { ScrollDown; }
         bind "k" "Up" { ScrollUp; }
-        bind "Ctrl f" "PageDown" "Right" "l" { PageScrollDown; }
-        bind "Ctrl b" "PageUp" "Left" "h" { PageScrollUp; }
+        bind "l" "Ctrl f" "Right" { PageScrollDown; }
+        bind "h" "Ctrl b" "Left" { PageScrollUp; }
         bind "d" { HalfPageScrollDown; }
         bind "u" { HalfPageScrollUp; }
         bind "n" { Search "down"; }
@@ -210,11 +209,13 @@ keybinds {
     shared_except "renamepane" "renametab" "renamesession" "entersearch" "locked" {
         bind "esc" { SwitchToMode "locked"; }
     }
+    // NOTE: the commented keys interfere with helix editor keybinds
     shared_among "normal" "locked" {
         bind "{secondary} n" { NewPane; }
+        bind "{secondary} t" { NewTab; }
         bind "{secondary} f" { ToggleFloatingPanes; }
-        bind "{secondary} i" { MoveTab "Left"; }
-        bind "{secondary} o" { MoveTab "Right"; }
+        // bind "{secondary} i" { MoveTab "Left"; }
+        // bind "{secondary} o" { MoveTab "Right"; }
         bind "{secondary} h" "{secondary} Left" { MoveFocusOrTab "Left"; }
         bind "{secondary} l" "{secondary} Right" { MoveFocusOrTab "Right"; }
         bind "{secondary} j" "{secondary} Down" { MoveFocus "Down"; }
@@ -223,8 +224,8 @@ keybinds {
         bind "{secondary} -" { Resize "Decrease"; }
         bind "{secondary} [" { PreviousSwapLayout; }
         bind "{secondary} ]" { NextSwapLayout; }
-        bind "{secondary} p" { TogglePaneInGroup; }
-        bind "{secondary} Shift p" { ToggleGroupMarking; }
+        // bind "{secondary} p" { TogglePaneInGroup; }
+        // bind "{secondary} Shift p" { ToggleGroupMarking; }
     }
     shared_except "locked" "renametab" "renamepane" "renamesession" {
         bind "Enter" { SwitchToMode "Locked"; }

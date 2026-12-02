@@ -1,11 +1,9 @@
 // Run `zellij setup --check` for troubleshooting and inspecting
 // current config locations and features that are enabled.
 theme "nord"
+// See: ./keybinds/unlock-first.kdl
 keybinds preset="unlock-first" unlock="Ctrl g" primary="Ctrl" secondary="Alt" {
-  normal {
-    // scroll buffer navigation
-    bind "Ctrl Shift Up" { ScrollUp; }
-    bind "Ctrl Shift Down" { ScrollDown; }
+  shared {
     // absolute tab movements
     bind "Alt 1" { GoToTab 1; }
     bind "Alt 2" { GoToTab 2; }
@@ -19,6 +17,9 @@ keybinds preset="unlock-first" unlock="Ctrl g" primary="Ctrl" secondary="Alt" {
     bind "Alt 0" { GoToTab 10; }
   }
 }
+// See: ./layouts/custom.kdl
+default_layout "custom"
+
 // When attaching to an existing session with other users,
 // should the session be mirrored (true)
 // or should each user have their own cursor (false)
