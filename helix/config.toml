@@ -2,6 +2,7 @@ theme = "nord"
 
 [editor]
 line-number = "relative"
+scrolloff = 999
 
 [editor.file-picker]
 hidden = false
@@ -16,7 +17,8 @@ character = "┇"
 skip-levels = 0
 
 [keys.normal]
-"C-e" = ["scroll_down"]
-"C-y" = ["scroll_up"]
+"C-e" = "scroll_down"
+"C-i" = "no_op"
+"C-O" = "jump_forward" # free up C-i to be used as Tab
 "C-[" = "normal_mode"
 "H" = "hover" # invoke lsp hover docs

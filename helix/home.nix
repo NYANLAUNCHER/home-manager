@@ -12,6 +12,8 @@
     steelix
     # Utils
     xxd tree-sitter
+    # Steel
+    steel # provides: steel cargo-steel-lib forge repl-connect steel-language-server
     # Lua
     lua lua-language-server luarocks
     # Nix

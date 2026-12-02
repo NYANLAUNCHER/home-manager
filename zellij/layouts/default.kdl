@@ -1,7 +1,0 @@
-// Open four tabs for easy access with left hand
-layout {
-  tab focus=true
-  tab
-  tab
-  tab
-}
