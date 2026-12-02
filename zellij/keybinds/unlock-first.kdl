@@ -209,13 +209,11 @@ keybinds {
     shared_except "renamepane" "renametab" "renamesession" "entersearch" "locked" {
         bind "esc" { SwitchToMode "locked"; }
     }
-    // NOTE: the commented keys interfere with helix editor keybinds
+    // NOTE: These bindings available in locked mode, and must not interfere with the running application
     shared_among "normal" "locked" {
         bind "{secondary} n" { NewPane; }
         bind "{secondary} t" { NewTab; }
         bind "{secondary} f" { ToggleFloatingPanes; }
-        // bind "{secondary} i" { MoveTab "Left"; }
-        // bind "{secondary} o" { MoveTab "Right"; }
         bind "{secondary} h" { MoveFocusOrTab "Left"; }
         bind "{secondary} l" { MoveFocusOrTab "Right"; }
         bind "{secondary} j" { MoveFocus "Down"; }
@@ -224,8 +222,6 @@ keybinds {
         bind "{secondary} -" { Resize "Decrease"; }
         bind "{secondary} [" { PreviousSwapLayout; }
         bind "{secondary} ]" { NextSwapLayout; }
-        // bind "{secondary} p" { TogglePaneInGroup; }
-        // bind "{secondary} Shift p" { ToggleGroupMarking; }
     }
     shared_except "locked" "renametab" "renamepane" "renamesession" {
         bind "Enter" { SwitchToMode "Locked"; }
