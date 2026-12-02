@@ -6,7 +6,7 @@
   home.sessionVariables = {};
 
   # Config Files:
-  # Note: Manage plain text through "filename".text = ''contents''
+  # NOTE: Manage plain text through "filename".text = ''contents''
   home.file = {
     # Directories:
     ".config/git/".source =      ./git;
@@ -42,6 +42,7 @@
   };
 
   # Packages:
+  fonts.fontconfig.enable = true;
   home.packages = (with pkgs; [
     # Development
     ghostty
@@ -69,6 +70,9 @@
     nsxiv
     f3d
     vivify # live md viewer, see: https://github.com/jannis-baum/Vivify
+
+    # Fonts
+    nerd-fonts.jetbrains-mono
   ]);
   programs.gpg.homedir = "${config.xdg.dataHome}/gnupg";
   programs.zathura.enable = true;
