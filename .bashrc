@@ -42,16 +42,24 @@ fn_edit_flake() { # search upwards for flake.nix
 }
 alias ef="fn_edit_flake"
 alias todo="\$EDITOR \$todo" # $todo defined in ~/.profile
-fn_ll() {
-  ls_args=(-hlAU --color=always)
-  {
-    find . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\0' | sort -z | xargs -0 -r ls -d "${ls_args[@]}"
-    find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\0' | sort -z | xargs -0 -r ls -d "${ls_args[@]}"
-    find . -mindepth 1 -maxdepth 1 -type f ! -name '.*' -printf '%f\0' | sort -z | xargs -0 -r ls -d "${ls_args[@]}"
-    find . -mindepth 1 -maxdepth 1 -type f -name '.*' -printf '%f\0' | sort -z | xargs -0 -r ls -d "${ls_args[@]}"
-  } | sed '1{/^total /d;}'
-  echo
-}
+fn_ll() (
+  [[ -d "$1" ]] && echo || true
+  cd -- "${1:-.}" || return
+  local -a ls_args=(-hlAU --color=always)
+  local -a files=()
+  while IFS= read -r -d '' file; do
+    files+=("$file")
+  done < <(
+    {
+      find . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\0' | sort -z
+      find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\0' | sort -z
+      find . -mindepth 1 -maxdepth 1 -type f ! -name '.*' -printf '%f\0' | sort -z
+      find . -mindepth 1 -maxdepth 1 -type f -name '.*' -printf '%f\0' | sort -z
+    }
+  )
+  ((${#files[@]})) && ls "${ls_args[@]}" -d -- "${files[@]}"
+  [[ -d "$1" ]] || echo
+)
 alias ll="fn_ll"
 bind -x '"\C-j": "fn_ll"'
 
