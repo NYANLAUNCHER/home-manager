@@ -44,10 +44,10 @@ alias ef="fn_edit_flake"
 alias todo="\$EDITOR \$todo" # $todo defined in ~/.profile
 fn_ll() {
   ls_args="-hlA --color=always"
-  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\n' | sort)
-  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort)
-  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type f ! -name '.*' -printf '%f\n' | sort)
-  ls $ls_args -d $(find . -mindepth 1 -maxdepth 1 -type f -name '.*' -printf '%f\n' | sort)
+  x=$(find . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\n' | sort) && [[ -n $x ]] && ls $ls_args -d $x
+  x=$(find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort) && [[ -n $x ]] && ls $ls_args -d $x
+  x=$(find . -mindepth 1 -maxdepth 1 -type f ! -name '.*' -printf '%f\n' | sort) && [[ -n $x ]] && ls $ls_args -d $x
+  x=$(find . -mindepth 1 -maxdepth 1 -type f -name '.*' -printf '%f\n' | sort) && [[ -n $x ]] && ls $ls_args -d $x
 }
 alias ll="fn_ll"
 bind -x '"\C-j": "fn_ll"'
