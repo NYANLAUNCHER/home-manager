@@ -65,8 +65,8 @@
     jq
 
     # Graphical
-    luakit
     qutebrowser
+    luakit
     nsxiv
     f3d
     vivify # live md viewer, see: https://github.com/jannis-baum/Vivify
@@ -76,6 +76,15 @@
   ]);
   programs.gpg.homedir = "${config.xdg.dataHome}/gnupg";
   programs.zathura.enable = true;
+
+  dconf = {
+    enable = true;
+    settings."org/gnome/shell" = {
+      enabled-extensions = [
+        pkgs.gnomeExtensions.appindicator.extensionUuid
+      ];
+    };
+  };
 
   xdg.enable = true;
   xdg.systemDirs.data = [

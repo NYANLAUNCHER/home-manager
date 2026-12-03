@@ -5,7 +5,7 @@ line-number = "relative"
 scrolloff = 999
 
 [editor.file-picker]
-hidden = false
+hidden = false # show hidden files
 
 [editor.cursor-shape]
 insert = "bar"
