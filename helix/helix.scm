@@ -5,6 +5,12 @@
 
 (load-package "term.scm")
 
+(require "cogs/git-blame.scm")
+(provide
+  shell
+  git-add
+  git-blame)
+
 (define (current-path)
   (let* ([focus (editor-focus)]
          [focus-doc-id (editor->doc-id focus)])
@@ -19,8 +25,6 @@
       (map (lambda (x) (if (equal? x "%") (current-path) x)) args)
       " ")))
 
-
-(provide git-add)
 ;;@doc
 ;; Adds the current file to git
 (define (git-add)
