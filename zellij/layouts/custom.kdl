@@ -7,7 +7,7 @@ layout {
     plugin location="status-bar"
   }
   swap_floating_layout {
-    floating_panes max_panes=1 {
+    floating_panes max_panes=4 {
       pane {
         x "5%"
         y "10%"
