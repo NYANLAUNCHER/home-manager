@@ -18,7 +18,8 @@ skip-levels = 0
 
 [keys.normal]
 "C-[" = "normal_mode" # for regular keyboards
-"C-e" = "scroll_down" # use with scrolloff = 999
+"C-y" = "scroll_up"
+"C-e" = "scroll_down"
 ### LSP ###
 "H" = "hover" # invoke hover docs
 
