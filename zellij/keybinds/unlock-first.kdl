@@ -21,6 +21,13 @@ keybinds {
         bind "o" { SwitchToMode "Session"; }
         bind "t" { SwitchToMode "Tab"; }
         bind "m" { SwitchToMode "Move"; }
+        // Navigation
+        bind ";" { FocusLastPane; }
+        bind "h" { MoveFocusOrTab "Left"; }
+        bind "l" { MoveFocusOrTab "Right"; }
+        bind "j" { MoveFocus "Down"; }
+        bind "k" { MoveFocus "Up"; }
+        bind "n" { NewPane; SwitchToMode "Locked"; }
     }
     resize {
         bind "r" { SwitchToMode "Normal"; }
