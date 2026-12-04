@@ -8,7 +8,6 @@
 (require "cogs/git-blame.scm")
 (provide
   shell
-  git-add
   git-blame)
 
 (define (current-path)
@@ -26,9 +25,16 @@
       " ")))
 
 ;;@doc
-;; Adds the current file to git
+;; Add current file to git staging area
+(provide git-add)
 (define (git-add)
   (shell "git" "add" "%"))
+
+;;@doc
+;; Alias to :q!
+(provide Q)
+(define (Q)
+  (helix.run-shell-command "quit!"))
 
 ;; xxd.hx
 ;; emulates these keys:
