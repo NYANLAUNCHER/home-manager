@@ -98,6 +98,7 @@ keybinds {
         bind "7" { GoToTab 7; SwitchToMode "Locked"; }
         bind "8" { GoToTab 8; SwitchToMode "Locked"; }
         bind "9" { GoToTab 9; SwitchToMode "Locked"; }
+        bind "0" { GoToTab 10; SwitchToMode "Locked"; }
         bind "Tab" { ToggleTab; }
         bind "Space" { NextSwapLayout; }
         bind "Shift Space" { PreviousSwapLayout; }
@@ -106,7 +107,7 @@ keybinds {
     scroll {
         bind "s" { SwitchToMode "Normal"; }
         bind "e" { EditScrollback; SwitchToMode "Locked"; }
-        bind "f" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        bind "/" "f" { SwitchToMode "EnterSearch"; SearchInput 0; }
         bind "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
         bind "j" "Down" { ScrollDown; }
         bind "k" "Up" { ScrollUp; }
@@ -128,6 +129,7 @@ keybinds {
         bind "c" { CopyLastCommandOutput; SwitchToMode "Locked"; }
     }
     search {
+        bind "Esc" { SwitchToMode "Scroll"; }
         bind "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
         bind "k" "Up"   { ScrollUp; }
         bind "j" "Down" { ScrollDown; }

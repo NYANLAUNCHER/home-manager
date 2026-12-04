@@ -127,7 +127,7 @@ fn_yazi() {
   rm -f -- "$tmp"
 }
 alias y="fn_yazi"
-bind '"\C-o": "\C-e\C-uy\C-m"' # open yazi with <C-o> keybind
+bind '"\C-o": "\C-e\C-uxplr\C-m"' # open yazi with <C-o> keybind
 
 fn_opencode() {
     # run `OLLAMA_MODEL="<model_name>" opencode` to override the default model

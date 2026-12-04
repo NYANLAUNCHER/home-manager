@@ -11,7 +11,8 @@
     # Directories:
     ".config/git/".source =      ./git;
     ".config/ghostty/".source =  ./ghostty;
-    ".config/yazi/".source =     ./yazi;
+    # ".config/yazi/".source =     ./yazi;
+    ".config/xplr/".source =     ./xplr;
     ".config/aerc/".source =     ./aerc;
     ".config/newsboat/".source = ./newsboat;
     ".config/zathura/".source =  ./zathura;
@@ -47,7 +48,8 @@
     # Development
     ghostty
     zellij
-    yazi
+    # yazi
+    xplr
     just
     git lazygit gh
     aerc # email client
