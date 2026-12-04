@@ -15,6 +15,7 @@ keybinds {
         bind "{unlock}" { SwitchToMode "Normal"; }
     }
     normal {
+        // Modes
         bind "p" { SwitchToMode "Pane"; }
         bind "r" { SwitchToMode "Resize"; }
         bind "s" { SwitchToMode "Scroll"; }
@@ -28,6 +29,15 @@ keybinds {
         bind "j" { MoveFocus "Down"; }
         bind "k" { MoveFocus "Up"; }
         bind "n" { NewPane; SwitchToMode "Locked"; }
+    }
+    move {
+        bind "m" { SwitchToMode "Normal"; }
+        bind "n" "Tab" { MovePane; }
+        bind "p" { MovePaneBackwards; }
+        bind "h" "Left" { MovePane "Left"; }
+        bind "j" "Down" { MovePane "Down"; }
+        bind "k" "Up" { MovePane "Up"; }
+        bind "l" "Right" { MovePane "Right"; }
     }
     resize {
         bind "r" { SwitchToMode "Normal"; }
@@ -52,6 +62,7 @@ keybinds {
         bind ";" { FocusLastPane; }
         bind "n" { NewPane; SwitchToMode "Locked"; }
         bind "a" { NewFloatingPane; SwitchToMode "Locked"; }
+        bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "Locked"; }
         bind "d" { NewPane "Down"; SwitchToMode "Locked"; }
         bind "r" { NewPane "Right"; SwitchToMode "Locked"; }
         bind "s" { NewPane "stacked"; SwitchToMode "Locked"; }
@@ -61,22 +72,11 @@ keybinds {
         bind "Shift f" { ToggleFocusNoUiFullscreen; SwitchToMode "Locked"; }
         bind "z" { TogglePaneFrames; SwitchToMode "Locked"; }
         bind "Shift z" { ToggleBars; SwitchToMode "Locked"; }
-        bind "w" { ToggleFloatingPanes; SwitchToMode "Locked"; }
-        bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "Locked"; }
         bind "c" { SwitchToMode "RenamePane"; PaneNameInput 0;}
         bind "i" { TogglePanePinned; SwitchToMode "Locked"; }
         bind "u" { MutePane; SwitchToMode "Locked"; }
         bind "g" { IgnorePaneOutput; SwitchToMode "Locked"; }
         bind "v" { WatchPane; SwitchToMode "Locked"; }
-    }
-    move {
-        bind "m" { SwitchToMode "Normal"; }
-        bind "n" "Tab" { MovePane; }
-        bind "p" { MovePaneBackwards; }
-        bind "h" "Left" { MovePane "Left"; }
-        bind "j" "Down" { MovePane "Down"; }
-        bind "k" "Up" { MovePane "Up"; }
-        bind "l" "Right" { MovePane "Right"; }
     }
     tab {
         bind "t" { SwitchToMode "Normal"; }
@@ -221,8 +221,11 @@ keybinds {
     shared_except "renamepane" "renametab" "renamesession" "entersearch" "locked" {
         bind "esc" { SwitchToMode "locked"; }
     }
+    shared_except "locked" "renametab" "renamepane" "renamesession" {
+        bind "Enter" { SwitchToMode "Locked"; }
+    }
     // NOTE: These bindings are available in locked mode, and must not interfere with the running application
-    shared_among "normal" "locked" {
+    shared_among "normal" "locked" "pane" "tab" {
         bind "{secondary} n" { NewPane; }
         bind "{secondary} t" { NewTab; }
         bind "{secondary} f" { ToggleFloatingPanes; }
@@ -237,9 +240,6 @@ keybinds {
         bind "{secondary} l" { MoveFocusOrTab "Right"; }
         bind "{secondary} j" { MoveFocus "Down"; }
         bind "{secondary} k" { MoveFocus "Up"; }
-    }
-    shared_except "locked" "renametab" "renamepane" "renamesession" {
-        bind "Enter" { SwitchToMode "Locked"; }
     }
 }
 mousebinds {

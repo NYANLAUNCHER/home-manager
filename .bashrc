@@ -53,8 +53,8 @@ fn_ll() (
     {
       find . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\0' | sort -z
       find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\0' | sort -z
-      find . -mindepth 1 -maxdepth 1 -type f ! -name '.*' -printf '%f\0' | sort -z
-      find . -mindepth 1 -maxdepth 1 -type f -name '.*' -printf '%f\0' | sort -z
+      find . -mindepth 1 -maxdepth 1 ! -type d ! -name '.*' -printf '%f\0' | sort -z
+      find . -mindepth 1 -maxdepth 1 ! -type d -name '.*' -printf '%f\0' | sort -z
     }
   )
   ((${#files[@]})) && ls "${ls_args[@]}" -d -- "${files[@]}"
