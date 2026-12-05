@@ -301,22 +301,22 @@ config.bind("<Ctrl-j>", "tab-move -")
 config.bind("<Ctrl-k>", "tab-move +")
 
 ## Insert mode bindings
-config.bind("<Alt-e>",  "edit-text",                     mode="insert")
-config.bind("<Ctrl-m>", "fake-key <Enter>",              mode="insert")
-config.bind("<Ctrl-h>", "fake-key <Backspace>",          mode="insert")
-config.bind("<Ctrl-a>", "fake-key <Home>",               mode="insert")
-config.bind("<Ctrl-e>", "fake-key <End>",                mode="insert")
-config.bind("<Ctrl-f>", "fake-key <Ctrl-Right>",         mode="insert")
-config.bind("<Ctrl-b>", "fake-key <Ctrl-Left>",          mode="insert")
-config.bind("<Ctrl-w>", "fake-key <Ctrl-backspace>",     mode="insert")
-config.bind("<Ctrl-u>", "fake-key <Shift-Home><Delete>", mode="insert")
-config.bind("<Ctrl-k>", "fake-key <Shift-End><Delete>",  mode="insert")
-config.bind("<Alt-d>",  "fake-key <Delete>",             mode="insert")
+config.bind("<Alt-e>",  "edit-text",                           mode="insert") # open prompt in text editor
+config.bind("<Ctrl-m>", "fake-key <Enter>",                    mode="insert") # return
+config.bind("<Ctrl-h>", "fake-key <Backspace>",                mode="insert") # backspace
+config.bind("<Ctrl-a>", "fake-key <Home>",                     mode="insert") # go to start
+config.bind("<Ctrl-e>", "fake-key <End>",                      mode="insert") # go to end
+config.bind("<Ctrl-f>", "fake-key <Ctrl-Right>",               mode="insert") # go forward a word
+config.bind("<Ctrl-b>", "fake-key <Ctrl-Left>",                mode="insert") # go back a word
+config.bind("<Ctrl-w>", "fake-key <Ctrl-backspace>",           mode="insert") # delete last word
+config.bind("<Alt-d>",  "fake-key <Ctrl-Shift-Right><Delete>", mode="insert") # delete next word
+config.bind("<Ctrl-u>", "fake-key <Shift-Home><Delete>",       mode="insert") # delete to start
+config.bind("<Ctrl-k>", "fake-key <Shift-End><Delete>",        mode="insert") # delete to end
 config.unbind("<Ctrl-p>")
 config.unbind("<Ctrl-n>")
-config.bind("<Ctrl-p>", "fake-key <Up>",                 mode="insert")
-config.bind("<Ctrl-n>", "fake-key <Down>",               mode="insert")
+config.bind("<Ctrl-p>", "fake-key <Up>",   mode="insert") # previous
+config.bind("<Ctrl-n>", "fake-key <Down>", mode="insert") # next
 
 ## Command mode bindings
-config.bind("<Ctrl-p>", "fake-key <Up>", mode="command")
-config.bind("<Ctrl-n>", "fake-key <Down>", mode="command")
+config.bind("<Ctrl-p>", "fake-key <Up>", mode="command") # previous
+config.bind("<Ctrl-n>", "fake-key <Down>", mode="command") # next
