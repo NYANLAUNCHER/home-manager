@@ -7,7 +7,7 @@ sort_by = "alphabetical"
 sort_translit = true
 sort_sensitive = false
 sort_dir_first = true
-scrolloff = 2
+scrolloff = 4
 
 [open]
 prepend_rules = [
@@ -15,11 +15,11 @@ prepend_rules = [
 ]
 
 # git plugin
-# [[plugin.prepend_fetchers]]
-# url   = "*"
-# run   = "git"
-# group = "git"
-# [[plugin.prepend_fetchers]]
-# url   = "*/"
-# run   = "git"
-# group = "git"
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"

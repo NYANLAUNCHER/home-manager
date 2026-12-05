@@ -9,6 +9,10 @@ on   = [ "g", "~" ]
 run  = "cd $HOME"
 desc = "Go to home directory."
 [[mgr.prepend_keymap]]
+on   = [ "g", "/" ]
+run  = "cd /"
+desc = "Go to root directory."
+[[mgr.prepend_keymap]]
 on   = [ "g", "c" ]
 run  = "cd $cfg"
 desc = "Goto config directory"

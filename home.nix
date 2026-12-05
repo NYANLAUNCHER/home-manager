@@ -112,6 +112,18 @@
     templates   = "$HOME/.attic/templates";
     publicShare = "$HOME/.attic/public";
   };
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "application/pdf" = [ "zathura.desktop" ];
+      "inode/directory" = [ "yazi.desktop" ];
+      "text/plain" = [ "helix.desktop" ];
+      "video/mp4" = [ "mpv.desktop" ];
+      "audio/mpeg" = [ "mpv.desktop" ];
+      "x-scheme-handler/http" = [ "qutebrowser.desktop" ];
+      "x-scheme-handler/https" = [ "qutebrowser.desktop" ];
+    };
+  };
 
   # Home-manager Configs:
   # This value determines the Home Manager release that your configuration is
