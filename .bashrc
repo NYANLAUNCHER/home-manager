@@ -45,7 +45,6 @@ alias todo="\$EDITOR \$todo" # $todo defined in ~/.profile
 fn_ll() (
   [[ -d "$1" ]] && echo || true
   cd -- "${1:-.}" || return
-  local -a ls_args=(-hlAU --color=always)
   local -a files=()
   while IFS= read -r -d '' file; do
     files+=("$file")
@@ -65,7 +64,8 @@ fn_ll() (
       find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d  -name '.*' -printf '%f\0' | sort -z # links
     }
   )
-  ( ((${#files[@]})) && ls "${ls_args[@]}" -d -- "${files[@]}" ) &>/dev/null || ls "${ls_args[@]}"
+  echo "${files[@]}"
+  ((${#files[@]})) && ls -hlAU --color=always -d -- "${files[@]}"
   [[ -d "$1" ]] || echo
 )
 alias ll="fn_ll"
