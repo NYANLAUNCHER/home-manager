@@ -136,6 +136,9 @@ fn_yazi() {
 alias y="fn_yazi"
 bind '"\C-o": "\C-e\C-uy\C-m"' # open yazi with <C-o> keybind
 
+# play music with mpv
+alias mpvm="mpv --no-video"
+
 fn_opencode() {
     # run `OLLAMA_MODEL="<model_name>" opencode` to override the default model
     local model="${OLLAMA_MODEL:-$OLLAMA_DEFAULT_AGENT_MODEL}"
