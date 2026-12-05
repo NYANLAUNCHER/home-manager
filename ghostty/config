@@ -4,6 +4,8 @@
 shell-integration = zsh
 # Theme:
 config-file = themes/nordic
+# Zellij Integration:
+config-file = zellij.conf
 # Styling
 maximize = true
 gtk-titlebar-hide-when-maximized = true
@@ -12,6 +14,3 @@ background-blur = 50
 window-padding-x = 2
 # Fonts
 font-family = JetBrainsMono Nerd Font Mono
-
-# Zellij Integration:
-config-file = zellij.conf

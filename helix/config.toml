@@ -17,11 +17,13 @@ character = "┇"
 skip-levels = 0
 
 [keys.normal]
-"C-[" = "normal_mode" # for regular keyboards
 "C-y" = "scroll_up"
 "C-e" = "scroll_down"
 ### LSP ###
 "H" = "hover" # invoke hover docs, default is <Space>k
 
 [keys.insert]
+"C-c" = "normal_mode"
+"C-f" = "no_op" # move forward a word
+"C-b" = "no_op" # move backward a word
 "C-n" = "completion" # default is "C-x"

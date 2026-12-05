@@ -19,6 +19,11 @@ from qutebrowser.api import interceptor
 
 # Editor settings
 c.editor.command = [
+    "ghostty",
+    "--config-default-files=false",
+    "--keybind=clear",
+    "--keybind=ctrl+shift+v=paste_from_clipboard",
+    "-e",
     "hx",
     "+{line}",
     "{file}",
@@ -285,6 +290,7 @@ config.bind("<Ctrl-p>", "fake-key <Shift-Tab>")
 #view yt/od playlists in mpv
 config.bind(",v", "spawn --detach mpv --force-window=yes {url}")
 config.bind(";v", "hint links spawn --detach mpv --force-window=yes {hint-url}")
+config.bind(";m", "hint links spawn --detach mpv --no-video {hint-url}") # play music
 
 #hide tabs and cmdline
 config.bind("xf", "config-cycle tabs.show always never;; config-cycle statusbar.show always never;; config-cycle scrolling.bar when-searching never")
@@ -295,19 +301,17 @@ config.bind("<Ctrl-j>", "tab-move -")
 config.bind("<Ctrl-k>", "tab-move +")
 
 ## Insert mode bindings
+config.bind("<Alt-e>",  "edit-text",                     mode="insert")
 config.bind("<Ctrl-m>", "fake-key <Enter>",              mode="insert")
 config.bind("<Ctrl-h>", "fake-key <Backspace>",          mode="insert")
 config.bind("<Ctrl-a>", "fake-key <Home>",               mode="insert")
 config.bind("<Ctrl-e>", "fake-key <End>",                mode="insert")
-config.bind("<Ctrl-b>", "fake-key <Left>",               mode="insert")
-config.bind("<Alt-b>",  "fake-key <Ctrl-Left>",          mode="insert")
-config.bind("<Ctrl-f>", "fake-key <Right>",              mode="insert")
-config.bind("<Alt-f>",  "fake-key <Ctrl-Right>",         mode="insert")
-config.bind("<Alt-d>",  "fake-key <Ctrl-Delete>",        mode="insert")
-config.bind("<Ctrl-d>", "fake-key <Delete>",             mode="insert")
+config.bind("<Ctrl-f>", "fake-key <Ctrl-Right>",         mode="insert")
+config.bind("<Ctrl-b>", "fake-key <Ctrl-Left>",          mode="insert")
 config.bind("<Ctrl-w>", "fake-key <Ctrl-backspace>",     mode="insert")
 config.bind("<Ctrl-u>", "fake-key <Shift-Home><Delete>", mode="insert")
 config.bind("<Ctrl-k>", "fake-key <Shift-End><Delete>",  mode="insert")
+config.bind("<Alt-d>",  "fake-key <Delete>",             mode="insert")
 config.unbind("<Ctrl-p>")
 config.unbind("<Ctrl-n>")
 config.bind("<Ctrl-p>", "fake-key <Up>",                 mode="insert")

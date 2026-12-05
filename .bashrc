@@ -156,3 +156,4 @@ fn_nvim_info () { # open info & man pages in neovim
     nvim -R -M -c "Info $1 $2" +only
 }
 alias info="fn_nvim_info"
+alias find1="find -L -mindepth 1 -maxdepth 1"
