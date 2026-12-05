@@ -10,6 +10,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    yazi.url = "github:sxyazi/yazi";
   };
 
   outputs = inputs@{ nixpkgs, flake-parts, home-manager, ... }:
@@ -24,7 +25,7 @@
             home-manager.lib.homeManagerConfiguration {
               inherit pkgs;
               # Pass arguments to modules
-              extraSpecialArgs = {inherit username homeDirectory inputs;};
+              extraSpecialArgs = {inherit username homeDirectory system inputs;};
               modules = [
                 ./home.nix
                 ./luakit/home.nix
@@ -35,7 +36,7 @@
             };
         in {
           homeConfigurations = {
-            #         mkHome <username> <homeDirectory>
+            #                <username> <homeDirectory>
             markiep = mkHome "markiep"  "/home/markiep";
             nixos   = mkHome "nixos"    "/home/nixos";
           };

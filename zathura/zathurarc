@@ -3,7 +3,7 @@ set pages-per-row 2
 
 map K zoom in
 map J zoom out
-map p scroll half-up
-map n scroll half-up
+map u scroll half-up
+map d scroll half-down
 map r reload
 map s print

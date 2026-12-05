@@ -51,13 +51,21 @@ fn_ll() (
     files+=("$file")
   done < <(
     {
-      find . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\0' | sort -z
-      find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\0' | sort -z
-      find . -mindepth 1 -maxdepth 1 ! -type d ! -name '.*' -printf '%f\0' | sort -z
-      find . -mindepth 1 -maxdepth 1 ! -type d -name '.*' -printf '%f\0' | sort -z
+      # hidden dirs
+      find -L . -mindepth 1 -maxdepth 1 -xtype l   -type d -name '.*' -printf '%f\0' | sort -z # links
+      find -L . -mindepth 1 -maxdepth 1 -xtype d -name '.*' -printf '%f\0' | sort -z # non-links
+      # visible dirs
+      find -L . -mindepth 1 -maxdepth 1 -xtype d ! -name '.*' -printf '%f\0' | sort -z # non-links
+      find -L . -mindepth 1 -maxdepth 1 -xtype l   -type d ! -name '.*' -printf '%f\0' | sort -z # links
+      # visible files
+      find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d !  -name '.*' -printf '%f\0' | sort -z # links
+      find -L . -mindepth 1 -maxdepth 1 ! -xtype d,l ! -name '.*' -printf '%f\0' | sort -z # non-links
+      # hidden files
+      find -L . -mindepth 1 -maxdepth 1 ! -xtype d,l -name '.*' -printf '%f\0' | sort -z # non-links
+      find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d  -name '.*' -printf '%f\0' | sort -z # links
     }
   )
-  ((${#files[@]})) && ls "${ls_args[@]}" -d -- "${files[@]}"
+  ( ((${#files[@]})) && ls "${ls_args[@]}" -d -- "${files[@]}" ) &>/dev/null || ls "${ls_args[@]}"
   [[ -d "$1" ]] || echo
 )
 alias ll="fn_ll"
@@ -127,7 +135,7 @@ fn_yazi() {
   rm -f -- "$tmp"
 }
 alias y="fn_yazi"
-bind '"\C-o": "\C-e\C-uxplr\C-m"' # open yazi with <C-o> keybind
+bind '"\C-o": "\C-e\C-uy\C-m"' # open yazi with <C-o> keybind
 
 fn_opencode() {
     # run `OLLAMA_MODEL="<model_name>" opencode` to override the default model

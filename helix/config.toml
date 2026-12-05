@@ -21,7 +21,7 @@ skip-levels = 0
 "C-y" = "scroll_up"
 "C-e" = "scroll_down"
 ### LSP ###
-"H" = "hover" # invoke hover docs
+"H" = "hover" # invoke hover docs, default is <Space>k
 
 [keys.insert]
 "C-n" = "completion" # default is "C-x"

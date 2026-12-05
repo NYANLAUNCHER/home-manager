@@ -31,7 +31,7 @@
   (shell "git" "add" "%"))
 
 ;;@doc
-;; Alias to :q!
+;; Alias to :quit!
 (provide Q)
 (define (Q)
   (helix.run-shell-command "quit!"))

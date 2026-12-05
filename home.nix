@@ -1,4 +1,4 @@
-{ config, pkgs, lib, username, homeDirectory, inputs, ... }:
+{ config, pkgs, lib, username, homeDirectory, system, inputs, ... }:
 {
   home = {inherit username homeDirectory;};
 
@@ -11,13 +11,16 @@
     # Directories:
     ".config/git/".source =      ./git;
     ".config/ghostty/".source =  ./ghostty;
-    # ".config/yazi/".source =     ./yazi;
-    ".config/xplr/".source =     ./xplr;
     ".config/aerc/".source =     ./aerc;
     ".config/newsboat/".source = ./newsboat;
     ".config/zathura/".source =  ./zathura;
     ".config/moxide/".source =   ./moxide; # markdown-oxide, see: https://oxide.md/Configuration
     ".config/vivify".source =    ./vivify;
+    ".config/yazi/" = {
+      source = ./yazi;
+      recursive = true;
+      force = true;
+    };
     ".config/zellij/" = {
       source = ./zellij;
       recursive = true;
@@ -48,8 +51,6 @@
     # Development
     ghostty
     zellij
-    # yazi
-    xplr
     just
     git lazygit gh
     aerc # email client
@@ -78,6 +79,12 @@
   ]);
   programs.gpg.homedir = "${config.xdg.dataHome}/gnupg";
   programs.zathura.enable = true;
+  programs.yazi = {
+    enable = true;
+    package = inputs.yazi.packages.${system}.default;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
+  };
 
   dconf = {
     enable = true;

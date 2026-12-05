@@ -29,6 +29,7 @@ keybinds {
         bind "j" { MoveFocus "Down"; }
         bind "k" { MoveFocus "Up"; }
         bind "n" { NewPane; SwitchToMode "Locked"; }
+        bind "x" { CloseFocus; SwitchToMode "Locked"; }
     }
     move {
         bind "m" { SwitchToMode "Normal"; }
@@ -49,7 +50,7 @@ keybinds {
         bind "J" { Resize "Decrease Down"; }
         bind "K" { Resize "Decrease Up"; }
         bind "L" { Resize "Decrease Right"; }
-        bind "=" "+" { Resize "Increase"; }
+        bind "=" { Resize "Increase"; }
         bind "-" { Resize "Decrease"; }
     }
     pane {
@@ -232,7 +233,7 @@ keybinds {
         bind "{secondary} t" { NewTab; }
         bind "{secondary} f" { ToggleFloatingPanes; }
         // Resize
-        bind "{secondary} =" "{secondary} +" { Resize "Increase"; }
+        bind "{secondary} =" { Resize "Increase"; }
         bind "{secondary} -" { Resize "Decrease"; }
         // Layout
         bind "{secondary} [" { PreviousSwapLayout; }
