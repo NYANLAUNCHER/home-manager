@@ -57,14 +57,13 @@ fn_ll() (
       find -L . -mindepth 1 -maxdepth 1 -xtype d ! -name '.*' -printf '%f\0' | sort -z # non-links
       find -L . -mindepth 1 -maxdepth 1 -xtype l   -type d ! -name '.*' -printf '%f\0' | sort -z # links
       # visible files
-      find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d !  -name '.*' -printf '%f\0' | sort -z # links
       find -L . -mindepth 1 -maxdepth 1 ! -xtype d,l ! -name '.*' -printf '%f\0' | sort -z # non-links
+      find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d !  -name '.*' -printf '%f\0' | sort -z # links
       # hidden files
-      find -L . -mindepth 1 -maxdepth 1 ! -xtype d,l -name '.*' -printf '%f\0' | sort -z # non-links
       find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d  -name '.*' -printf '%f\0' | sort -z # links
+      find -L . -mindepth 1 -maxdepth 1 ! -xtype d,l -name '.*' -printf '%f\0' | sort -z # non-links
     }
   )
-  echo "${files[@]}"
   ((${#files[@]})) && ls -hlAU --color=always -d -- "${files[@]}"
   [[ -d "$1" ]] || echo
 )
